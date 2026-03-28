@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CoffeeSpace Ultra Premium</title>
+
+  <!-- FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- AOS ANIMATION -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="logo">
+    <span class="logo-icon">☕</span>
+    <h2>CoffeeSpace</h2>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#order">Order</a>
+    <a href="#rewards">Rewards</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button class="cart-btn" id="cartBtn">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="login-btn" id="loginBtn">
+      <i class="fas fa-user"></i>
+      <span>Sign In</span>
+    </button>
+  </div>
+  <button class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#order">Order</a>
+    <a href="#rewards">Rewards</a>
+    <a href="#location">Location</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="mobile-actions">
+    <button class="cart-btn" id="mobileCartBtn">
+      <i class="fas fa-shopping-bag"></i>
+      <span>Cart (<span id="mobileCartCount">0</span>)</span>
+    </button>
+    <button class="login-btn" id="mobileLoginBtn">
+      <i class="fas fa-user"></i>
+      <span>Sign In</span>
+    </button>
+  </div>
+</div>
+
+<!-- HERO with Video Background -->
+<section id="home" class="hero">
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="https://assets.mixkit.co/videos/preview/mixkit-coffee-being-poured-in-a-cup-23216-large.mp4" type="video/mp4">
+  </video>
+  <div class="overlay"></div>
+  <div class="hero-content" data-aos="fade-up">
+    <span class="hero-badge">Premium Coffee Experience</span>
+    <h1>Crafted Coffee,<br>Elevated Experience</h1>
+    <p>Modern space for work, relax, and premium taste. Discover our handcrafted beverages and artisanal treats.</p>
+    <div class="hero-buttons">
+      <button class="btn btn-primary" onclick="scrollToSection('menu')">
+        <i class="fas fa-coffee"></i>
+        Explore Menu
+      </button>
+      <button class="btn btn-secondary" onclick="scrollToSection('order')">
+        <i class="fas fa-shopping-bag"></i>
+        Order Now
+      </button>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="mouse"></div>
+    <span>Scroll Down</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <div class="about-content" data-aos="fade-right">
+    <span class="section-badge">Our Story</span>
+    <h2>About CoffeeSpace</h2>
+    <p>Kami menghadirkan kopi berkualitas tinggi dengan suasana modern minimalis. Setiap cangkir dibuat dengan passion dan dedikasi untuk memberikan pengalaman terbaik bagi Anda.</p>
+    <div class="about-features">
+      <div class="feature">
+        <i class="fas fa-leaf"></i>
+        <span>100% Organic</span>
+      </div>
+      <div class="feature">
+        <i class="fas fa-award"></i>
+        <span>Premium Quality</span>
+      </div>
+      <div class="feature">
+        <i class="fas fa-heart"></i>
+        <span>Made with Love</span>
+      </div>
+    </div>
+  </div>
+  <img data-aos="fade-left" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Coffee">
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu">
+  <div class="section-header" data-aos="fade-up">
+    <span class="section-badge">Our Menu</span>
+    <h2>Handcrafted Beverages</h2>
+    <p>Discover our signature drinks made with the finest ingredients</p>
+  </div>
+  <div class="menu-grid">
+    <div class="card" data-aos="zoom-in" data-id="1" data-name="Espresso" data-price="20000">
+      <div class="card-badge">Popular</div>
+      <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80" alt="Espresso">
+      <h3>Espresso</h3>
+      <p class="description">Rich and bold single shot espresso</p>
+      <div class="card-footer">
+        <span class="price">Rp 20.000</span>
+        <button class="add-to-cart" onclick="addToCart(1, 'Espresso', 20000)">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-id="2" data-name="Cappuccino" data-price="30000">
+      <div class="card-badge">Best Seller</div>
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=400&q=80" alt="Cappuccino">
+      <h3>Cappuccino</h3>
+      <p class="description">Creamy espresso with steamed milk foam</p>
+      <div class="card-footer">
+        <span class="price">Rp 30.000</span>
+        <button class="add-to-cart" onclick="addToCart(2, 'Cappuccino', 30000)">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-id="3" data-name="Caramel Latte" data-price="35000">
+      <div class="card-badge">Favorite</div>
+      <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=400&q=80" alt="Latte">
+      <h3>Caramel Latte</h3>
+      <p class="description">Smooth latte with caramel drizzle</p>
+      <div class="card-footer">
+        <span class="price">Rp 35.000</span>
+        <button class="add-to-cart" onclick="addToCart(3, 'Caramel Latte', 35000)">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-id="4" data-name="Mocha" data-price="32000">
+      <div class="card-badge">Classic</div>
+      <img src="https://images.unsplash.com/photo-1578314675249-a6910f80cc4e?auto=format&fit=crop&w=400&q=80" alt="Mocha">
+      <h3>Mocha</h3>
+      <p class="description">Espresso with chocolate and steamed milk</p>
+      <div class="card-footer">
+        <span class="price">Rp 32.000</span>
+        <button class="add-to-cart" onclick="addToCart(4, 'Mocha', 32000)">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-id="5" data-name="Cold Brew" data-price="28000">
+      <div class="card-badge">New</div>
+      <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80" alt="Cold Brew">
+      <h3>Cold Brew</h3>
+      <p class="description">Smooth cold-brewed coffee</p>
+      <div class="card-footer">
+        <span class="price">Rp 28.000</span>
+        <button class="add-to-cart" onclick="addToCart(5, 'Cold Brew', 28000)">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="card" data-aos="zoom-in" data-id="6" data-name="Matcha Latte" data-price="38000">
+      <div class="card-badge">Premium</div>
+      <img src="https://images.unsplash.com/photo-1536256263959-770b48d82b0a?auto=format&fit=crop&w=400&q=80" alt="Matcha">
+      <h3>Matcha Latte</h3>
+      <p class="description">Premium Japanese matcha with milk</p>
+      <div class="card-footer">
+        <span class="price">Rp 38.000</span>
+        <button class="add-to-cart" onclick="addToCart(6, 'Matcha Latte', 38000)">
+          <i class="fas fa-plus"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section id="order" class="order-section">
+  <div class="section-header" data-aos="fade-up">
+    <span class="section-badge">Order Online</span>
+    <h2>Quick & Easy Ordering</h2>
+    <p>Order your favorite drinks for pickup or delivery</p>
+  </div>
+  <div class="order-container" data-aos="fade-up">
+    <div class="order-options">
+      <div class="order-option active" data-type="pickup">
+        <i class="fas fa-store"></i>
+        <h3>Pickup</h3>
+        <p>Ready in 5-10 mins</p>
+      </div>
+      <div class="order-option" data-type="delivery">
+        <i class="fas fa-motorcycle"></i>
+        <h3>Delivery</h3>
+        <p>30-45 mins</p>
+      </div>
+    </div>
+    <div class="order-summary">
+      <h3>Your Order</h3>
+      <div class="order-items" id="orderItems">
+        <p class="empty-cart">Your cart is empty</p>
+      </div>
+      <div class="order-total">
+        <span>Total:</span>
+        <span id="orderTotal">Rp 0</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn" disabled>
+        <i class="fas fa-credit-card"></i>
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- REWARDS -->
+<section id="rewards" class="rewards-section">
+  <div class="section-header" data-aos="fade-up">
+    <span class="section-badge">Membership</span>
+    <h2>CoffeeSpace Rewards</h2>
+    <p>Join our loyalty program and earn points with every purchase</p>
+  </div>
+  <div class="rewards-container">
+    <div class="rewards-card" data-aos="fade-right">
+      <div class="rewards-icon">
+        <i class="fas fa-star"></i>
+      </div>
+      <h3>Earn Points</h3>
+      <p>Get 1 point for every Rp 1.000 spent</p>
+      <div class="points-display">
+        <span class="points-number">0</span>
+        <span class="points-label">Points</span>
+      </div>
+    </div>
+    <div class="rewards-tiers" data-aos="fade-up">
+      <h3>Membership Tiers</h3>
+      <div class="tier">
+        <div class="tier-badge bronze">
+          <i class="fas fa-medal"></i>
+        </div>
+        <div class="tier-info">
+          <h4>Bronze</h4>
+          <p>0 - 500 points</p>
+          <span>5% discount on all drinks</span>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-badge silver">
+          <i class="fas fa-medal"></i>
+        </div>
+        <div class="tier-info">
+          <h4>Silver</h4>
+          <p>501 - 1500 points</p>
+          <span>10% discount + free size upgrade</span>
+        </div>
+      </div>
+      <div class="tier">
+        <div class="tier-badge gold">
+          <i class="fas fa-crown"></i>
+        </div>
+        <div class="tier-info">
+          <h4>Gold</h4>
+          <p>1500+ points</p>
+          <span>15% discount + free birthday drink</span>
+        </div>
+      </div>
+    </div>
+    <div class="rewards-benefits" data-aos="fade-left">
+      <h3>Member Benefits</h3>
+      <ul>
+        <li><i class="fas fa-check"></i> Exclusive member-only drinks</li>
+        <li><i class="fas fa-check"></i> Early access to new products</li>
+        <li><i class="fas fa-check"></i> Double points on weekends</li>
+        <li><i class="fas fa-check"></i> Free refills on brewed coffee</li>
+        <li><i class="fas fa-check"></i> Birthday rewards</li>
+      </ul>
+      <button class="btn btn-primary" id="joinRewardsBtn">
+        <i class="fas fa-gift"></i>
+        Join Now - It's Free
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION with Google Maps -->
+<section id="location" class="location-section">
+  <div class="section-header" data-aos="fade-up">
+    <span class="section-badge">Find Us</span>
+    <h2>Our Locations</h2>
+    <p>Visit us at any of our premium locations</p>
+  </div>
+  <div class="location-container">
+    <div class="location-info" data-aos="fade-right">
+      <div class="location-card">
+        <h3><i class="fas fa-store"></i> Main Store</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Jl. Sudirman No. 123, Jakarta Pusat</p>
+        <p><i class="fas fa-clock"></i> Mon - Sun: 07:00 - 22:00</p>
+        <p><i class="fas fa-phone"></i> +62 21 1234 5678</p>
+        <button class="btn btn-secondary" onclick="openMaps(-6.2088, 106.8456)">
+          <i class="fas fa-directions"></i>
+          Get Directions
+        </button>
+      </div>
+      <div class="location-card">
+        <h3><i class="fas fa-store"></i> Branch Store</h3>
+        <p><i class="fas fa-map-marker-alt"></i> Jl. Gatot Subroto No. 456, Jakarta Selatan</p>
+        <p><i class="fas fa-clock"></i> Mon - Sun: 08:00 - 21:00</p>
+        <p><i class="fas fa-phone"></i> +62 21 8765 4321</p>
+        <button class="btn btn-secondary" onclick="openMaps(-6.2294, 106.8295)">
+          <i class="fas fa-directions"></i>
+          Get Directions
+        </button>
+      </div>
+    </div>
+    <div class="map-container" data-aos="fade-left">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.6663524394447!2d106.8456!3d-6.2088!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMTInMzEuNyJTIDEwNsKwNTAnNDQuMiJF!5e0!3m2!1sen!2sid!4v1234567890"
+        width="100%" 
+        height="450" 
+        style="border:0; border-radius: 20px;" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery">
+  <div class="section-header" data-aos="fade-up">
+    <span class="section-badge">Gallery</span>
+    <h2>Our Space</h2>
+    <p>Experience the ambiance of CoffeeSpace</p>
+  </div>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=600&q=80" data-aos="fade-up" alt="Gallery 1">
+    <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=600&q=80" data-aos="fade-up" data-aos-delay="100" alt="Gallery 2">
+    <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" data-aos="fade-up" data-aos-delay="200" alt="Gallery 3">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" data-aos="fade-up" data-aos-delay="300" alt="Gallery 4">
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimoni">
+  <div class="section-header" data-aos="fade-up">
+    <span class="section-badge">Testimonials</span>
+    <h2>What Customers Say</h2>
+  </div>
+  <div class="testi-container">
+    <div class="testi" data-aos="fade-right">
+      <div class="testi-stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <p>"Kopi terbaik di kota! Suasana nyaman dan pelayanan excellent."</p>
+      <div class="testi-author">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Customer">
+        <div>
+          <strong>Sarah M.</strong>
+          <span>Gold Member</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi" data-aos="fade-up">
+      <div class="testi-stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <p>"Tempat nyaman buat kerja. WiFi kencang dan coffee-nya enak!"</p>
+      <div class="testi-author">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Customer">
+        <div>
+          <strong>Budi P.</strong>
+          <span>Silver Member</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi" data-aos="fade-left">
+      <div class="testi-stars">
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+        <i class="fas fa-star"></i>
+      </div>
+      <p>"Rewards system-nya bagus, sering dapat diskon dan free drink!"</p>
+      <div class="testi-author">
+        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Customer">
+        <div>
+          <strong>Diana K.</strong>
+          <span>Bronze Member</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="section-header" data-aos="fade-up">
+    <span class="section-badge">Contact</span>
+    <h2>Get in Touch</h2>
+    <p>We'd love to hear from you</p>
+  </div>
+  <div class="contact-container">
+    <div class="contact-info" data-aos="fade-right">
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <h4>Email</h4>
+          <p>hello@coffeespace.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <div>
+          <h4>Phone</h4>
+          <p>+62 21 1234 5678</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <div>
+          <h4>Address</h4>
+          <p>Jl. Sudirman No. 123, Jakarta</p>
+        </div>
+      </div>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <form class="contact-form" data-aos="fade-left">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit" class="btn btn-primary">
+        <i class="fas fa-paper-plane"></i>
+        Send Message
+      </button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <div class="footer-brand">
+      <h3>☕ CoffeeSpace</h3>
+      <p>Premium coffee experience since 2020</p>
+    </div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#rewards">Rewards</a>
+      <a href="#location">Location</a>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 CoffeeSpace. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <button class="modal-close" id="closeLoginModal">&times;</button>
+    <div class="modal-header">
+      <h2>Welcome Back</h2>
+      <p>Sign in to your CoffeeSpace account</p>
+    </div>
+    <form class="login-form">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-full">
+        <i class="fas fa-sign-in-alt"></i>
+        Sign In
+      </button>
+      <div class="form-divider">
+        <span>or continue with</span>
+      </div>
+      <div class="social-login">
+        <button type="button" class="social-btn google">
+          <i class="fab fa-google"></i>
+        </button>
+        <button type="button" class="social-btn facebook">
+          <i class="fab fa-facebook-f"></i>
+        </button>
+        <button type="button" class="social-btn apple">
+          <i class="fab fa-apple"></i>
+        </button>
+      </div>
+      <p class="form-footer">Don't have an account? <a href="#">Sign Up</a></p>
+    </form>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal" id="cartModal">
+  <div class="modal-content cart-modal-content">
+    <button class="modal-close" id="closeCartModal">&times;</button>
+    <div class="modal-header">
+      <h2>Your Cart</h2>
+      <p>Review your order</p>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <p class="empty-cart">Your cart is empty</p>
+    </div>
+    <div class="cart-summary">
+      <div class="cart-total">
+        <span>Subtotal:</span>
+        <span id="cartSubtotal">Rp 0</span>
+      </div>
+      <div class="cart-total">
+        <span>Tax (10%):</span>
+        <span id="cartTax">Rp 0</span>
+      </div>
+      <div class="cart-total grand-total">
+        <span>Total:</span>
+        <span id="cartTotal">Rp 0</span>
+      </div>
+      <button class="btn btn-primary btn-full" id="proceedCheckout">
+        <i class="fas fa-credit-card"></i>
+        Proceed to Checkout
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPT -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+// Initialize AOS
+AOS.init({ duration: 900, once: true, offset: 120 });
+
+// Cart functionality
+let cart = [];
+
+function addToCart(id, name, price) {
+  const existingItem = cart.find(item => item.id === id);
+  if (existingItem) {
+    existingItem.quantity++;
+  } else {
+    cart.push({ id, name, price, quantity: 1 });
+  }
+  updateCartUI();
+  showNotification(`${name} added to cart!`);
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCartUI();
+}
+
+function updateQuantity(id, change) {
+  const item = cart.find(item => item.id === id);
+  if (item) {
+    item.quantity += change;
+    if (item.quantity <= 0) {
+      removeFromCart(id);
+    } else {
+      updateCartUI();
+    }
+  }
+}
+
+function updateCartUI() {
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+  const tax = subtotal * 0.1;
+  const total = subtotal + tax;
+
+  document.getElementById('cartCount').textContent = cartCount;
+  document.getElementById('mobileCartCount').textContent = cartCount;
+  document.getElementById('cartSubtotal').textContent = formatPrice(subtotal);
+  document.getElementById('cartTax').textContent = formatPrice(tax);
+  document.getElementById('cartTotal').textContent = formatPrice(total);
+  document.getElementById('orderTotal').textContent = formatPrice(total);
+
+  // Update cart items display
+  const cartItemsHtml = cart.length === 0 
+    ? '<p class="empty-cart">Your cart is empty</p>'
+    : cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <p>${formatPrice(item.price)}</p>
+        </div>
+        <div class="cart-item-actions">
+          <button onclick="updateQuantity(${item.id}, -1)">-</button>
+          <span>${item.quantity}</span>
+          <button onclick="updateQuantity(${item.id}, 1)">+</button>
+          <button class="remove-btn" onclick="removeFromCart(${item.id})">
+            <i class="fas fa-trash"></i>
+          </button>
+        </div>
+      </div>
+    `).join('');
+
+  document.getElementById('cartItems').innerHTML = cartItemsHtml;
+  document.getElementById('orderItems').innerHTML = cartItemsHtml;
+
+  // Enable/disable checkout button
+  const checkoutBtn = document.getElementById('checkoutBtn');
+  const proceedCheckout = document.getElementById('proceedCheckout');
+  if (checkoutBtn) checkoutBtn.disabled = cart.length === 0;
+  if (proceedCheckout) proceedCheckout.disabled = cart.length === 0;
+}
+
+function formatPrice(price) {
+  return 'Rp ' + price.toLocaleString('id-ID');
+}
+
+function showNotification(message) {
+  const notification = document.createElement('div');
+  notification.className = 'notification';
+  notification.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+  document.body.appendChild(notification);
+  
+  setTimeout(() => notification.classList.add('show'), 10);
+  setTimeout(() => {
+    notification.classList.remove('show');
+    setTimeout(() => notification.remove(), 300);
+  }, 2000);
+}
+
+// Navbar scroll effect
+window.addEventListener("scroll", function() {
+  let nav = document.getElementById("navbar");
+  nav.classList.toggle("scrolled", window.scrollY > 50);
+});
+
+// Hamburger menu
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  mobileMenu.classList.toggle('active');
+});
+
+// Close mobile menu when clicking a link
+mobileMenu.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    mobileMenu.classList.remove('active');
+  });
+});
+
+// Modal functionality
+const loginModal = document.getElementById('loginModal');
+const cartModal = document.getElementById('cartModal');
+const loginBtn = document.getElementById('loginBtn');
+const mobileLoginBtn = document.getElementById('mobileLoginBtn');
+const cartBtn = document.getElementById('cartBtn');
+const mobileCartBtn = document.getElementById('mobileCartBtn');
+const closeLoginModal = document.getElementById('closeLoginModal');
+const closeCartModal = document.getElementById('closeCartModal');
+
+function openModal(modal) {
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(modal) {
+  modal.classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+loginBtn.addEventListener('click', () => openModal(loginModal));
+mobileLoginBtn.addEventListener('click', () => openModal(loginModal));
+cartBtn.addEventListener('click', () => openModal(cartModal));
+mobileCartBtn.addEventListener('click', () => openModal(cartModal));
+closeLoginModal.addEventListener('click', () => closeModal(loginModal));
+closeCartModal.addEventListener('click', () => closeModal(cartModal));
+
+// Close modal when clicking outside
+[loginModal, cartModal].forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal(modal);
+  });
+});
+
+// Order options
+document.querySelectorAll('.order-option').forEach(option => {
+  option.addEventListener('click', () => {
+    document.querySelectorAll('.order-option').forEach(o => o.classList.remove('active'));
+    option.classList.add('active');
+  });
+});
+
+// Scroll to section
+function scrollToSection(sectionId) {
+  const section = document.getElementById(sectionId);
+  if (section) {
+    section.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+// Open Google Maps
+function openMaps(lat, lng) {
+  window.open(`https://www.google.com/maps?q=${lat},${lng}`, '_blank');
+}
+
+// Join rewards button
+document.getElementById('joinRewardsBtn').addEventListener('click', () => {
+  openModal(loginModal);
+});
+
+// Checkout button
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+  if (cart.length > 0) {
+    openModal(cartModal);
+  }
+});
+
+document.getElementById('proceedCheckout').addEventListener('click', () => {
+  if (cart.length > 0) {
+    alert('Thank you for your order! Your order is being processed.');
+    cart = [];
+    updateCartUI();
+    closeModal(cartModal);
+  }
+});
+
+// Form submissions
+document.querySelector('.login-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  alert('Login successful! Welcome back to CoffeeSpace.');
+  closeModal(loginModal);
+});
+
+document.querySelector('.contact-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  alert('Thank you for your message! We will get back to you soon.');
+  e.target.reset();
+});
+</script>
+
+</body>
+</html>
